@@ -33,29 +33,29 @@ class Fno < Formula
   # Linuxbrew user would hit a confusing `stable: url is missing` instead of
   # the clean `depends_on :macos` refusal below. arm64 overrides this url
   # inside on_macos.
-  url "https://github.com/fnodotdev/fno/releases/download/v0.0.16/fno-agent-macos-x64.tar.gz"
+  url "https://github.com/fnodotdev/fno/releases/download/v0.0.19/fno-agent-macos-x64.tar.gz"
   # Explicit version: the release tarball name carries no version, so pin it
   # for `brew info`/upgrade and the tap's own audit.
-  version "0.0.16"
-  sha256 "2ee812fc2fccbce6f367f070a62f15a2628cbf85a4287970c40512aba68dfc57"
+  version "0.0.19"
+  sha256 "cf0eba62c29902996aae6f2ce81948363dea3c81cfecb19731dbc2fa0d80c359"
   license "Apache-2.0"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/fnodotdev/fno/releases/download/v0.0.16/fno-agent-macos-arm64.tar.gz"
-      sha256 "3676afe1e33ba130372cbc0fc57d0dd4b2ea0188c759b415be78a9f08a7582a3"
+      url "https://github.com/fnodotdev/fno/releases/download/v0.0.19/fno-agent-macos-arm64.tar.gz"
+      sha256 "61b16c5f40f11c40d4f18211152b455538c6609f67f065ead6531f99609b9da1"
     end
   end
 
   def install
-    # The release tarball carries the four binaries at its root (no wrapper
-    # dir), so brew's extraction lands them at buildpath. libexec holds them;
-    # the keg bin symlinks from there. The fno-agent* symlinks are the
-    # load-bearing step (Locked Decision 4): the CLI invokes the binaries by
-    # name on PATH. The `fno` symlink is the advertised front door: the Rust
-    # mux that owns `fno` on PATH.
+    # The release tarball carries the four core binaries at its root (no
+    # wrapper dir), so brew's extraction lands them at buildpath. libexec
+    # holds them; the keg bin symlinks from there. The
+    # fno-agent* symlinks are the load-bearing step (Locked Decision 4): the
+    # CLI invokes the binaries by name on PATH. The `fno` symlink is the
+    # advertised front door: the Rust mux that owns `fno` on PATH.
     libexec.install "fno", "fno-agent", "fno-agent-daemon", "fno-agent-worker"
     bin.install_symlink libexec/"fno"
     bin.install_symlink libexec/"fno-agent"
