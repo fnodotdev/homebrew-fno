@@ -33,38 +33,32 @@ class Fno < Formula
   # Linuxbrew user would hit a confusing `stable: url is missing` instead of
   # the clean `depends_on :macos` refusal below. arm64 overrides this url
   # inside on_macos.
-  url "https://github.com/fnodotdev/fno/releases/download/v0.0.19/fno-agent-macos-x64.tar.gz"
+  url "https://github.com/fnodotdev/fno/releases/download/v0.0.20/fno-agent-macos-x64.tar.gz"
   # Explicit version: the release tarball name carries no version, so pin it
   # for `brew info`/upgrade and the tap's own audit.
-  version "0.0.19"
-  sha256 "cf0eba62c29902996aae6f2ce81948363dea3c81cfecb19731dbc2fa0d80c359"
+  version "0.0.20"
+  sha256 "82f2320f5f3699b27ed7c9581731e851a5c3330e3b4f380b50a7483fcd4b8d18"
   license "Apache-2.0"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/fnodotdev/fno/releases/download/v0.0.19/fno-agent-macos-arm64.tar.gz"
-      sha256 "61b16c5f40f11c40d4f18211152b455538c6609f67f065ead6531f99609b9da1"
+      url "https://github.com/fnodotdev/fno/releases/download/v0.0.20/fno-agent-macos-arm64.tar.gz"
+      sha256 "965eccb34ceb4ad10a6b96910b764ac75d71478b8c17e9b3f8c1b55a10ecb019"
     end
   end
 
   def install
-    # The release tarball carries the four core binaries at its root (no
-    # wrapper dir), so brew's extraction lands them at buildpath. libexec
-    # holds them; the keg bin symlinks from there. The
-    # fno-agent* symlinks are the load-bearing step (Locked Decision 4): the
-    # CLI invokes the binaries by name on PATH. The `fno` symlink is the
-    # advertised front door: the Rust mux that owns `fno` on PATH.
-    libexec.install "fno", "fno-agent", "fno-agent-daemon", "fno-agent-worker"
+    # The release tarball carries the pair at its root (no wrapper dir), so
+    # brew's extraction lands them at buildpath. libexec holds them; the keg
+    # bin symlinks from there. The `fno-agent` symlink is the load-bearing
+    # step (Locked Decision 4): the CLI invokes the client by name on PATH.
+    # The `fno` symlink is the advertised front door: the Rust mux that owns
+    # `fno` on PATH, and the image every daemon and worker lane rides.
+    libexec.install "fno", "fno-agent"
     bin.install_symlink libexec/"fno"
     bin.install_symlink libexec/"fno-agent"
-    bin.install_symlink libexec/"fno-agent-daemon"
-    bin.install_symlink libexec/"fno-agent-worker"
-    # The old fno-agents names answer for one release.
-    bin.install_symlink libexec/"fno-agent" => "fno-agents"
-    bin.install_symlink libexec/"fno-agent-daemon" => "fno-agents-daemon"
-    bin.install_symlink libexec/"fno-agent-worker" => "fno-agents-worker"
   end
 
   test do
@@ -73,10 +67,10 @@ class Fno < Formula
     # marker on a clean runner where `mux ls` would print "no sessions".
     assert_match "[]", shell_output("#{bin}/fno mux ls --json")
 
-    # All four Rust executables must be present + executable on the keg bin,
-    # or the front door or a daemon/loop command would 127 at runtime. Fail
-    # the test on any miss (no silent success for a half-installed CLI).
-    %w[fno fno-agent fno-agent-daemon fno-agent-worker].each do |b|
+    # Both Rust executables must be present + executable on the keg bin, or
+    # the front door or the paired client would 127 at runtime. Fail the
+    # test on any miss (no silent success for a half-installed CLI).
+    %w[fno fno-agent].each do |b|
       assert_predicate bin/b, :executable?, "#{b} missing from the keg bin"
     end
   end
