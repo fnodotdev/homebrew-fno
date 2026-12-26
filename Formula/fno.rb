@@ -33,19 +33,19 @@ class Fno < Formula
   # Linuxbrew user would hit a confusing `stable: url is missing` instead of
   # the clean `depends_on :macos` refusal below. arm64 overrides this url
   # inside on_macos.
-  url "https://github.com/fnodotdev/fno/releases/download/v0.0.23/fno-agent-macos-x64.tar.gz"
+  url "https://github.com/fnodotdev/fno/releases/download/v0.0.24/fno-agent-macos-x64.tar.gz"
   # Explicit version: the release tarball name carries no version, so pin it
   # for `brew info`/upgrade and the tap's own audit.
-  version "0.0.23"
-  sha256 "eaa28b9562eca5626303be0a1e1f1e6e5f3c65e9f791aeacd53c0cde971bbb29"
+  version "0.0.24"
+  sha256 "fc5a226094906023b6f4730222e14f3601015c07a3c0c92f8ef6c95eae3766a1"
   license "Apache-2.0"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/fnodotdev/fno/releases/download/v0.0.23/fno-agent-macos-arm64.tar.gz"
-      sha256 "b6563c8d7dce85e4de2fb86add4f22493e945a4282577c93547277493eda128a"
+      url "https://github.com/fnodotdev/fno/releases/download/v0.0.24/fno-agent-macos-arm64.tar.gz"
+      sha256 "44a30da3a6e75e2d9d8457810a3ade7053af057b943b3396170df4aff5a723d7"
     end
   end
 
