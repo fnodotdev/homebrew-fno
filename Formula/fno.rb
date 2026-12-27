@@ -10,7 +10,7 @@
 # the release binary tarball (`fno-agent-macos-<arch>.tar.gz`, the same
 # artifact `fno update` verifies), so `brew upgrade` lands the binary install
 # directly and brew users ride the same channel the CLI updates from. No
-# Python dependency: the tarball carries the four Rust binaries and nothing
+# Python dependency: the tarball carries one program and its link, and nothing
 # else, and the Python CLI (still shipped by the bridge wheel) self-provisions
 # on first use of a Python-side command. brew owns the keg + symlinks, so
 # `brew uninstall`/`brew upgrade` are clean (Locked Decisions 2 + 3).
@@ -33,19 +33,19 @@ class Fno < Formula
   # Linuxbrew user would hit a confusing `stable: url is missing` instead of
   # the clean `depends_on :macos` refusal below. arm64 overrides this url
   # inside on_macos.
-  url "https://github.com/fnodotdev/fno/releases/download/v0.0.24/fno-agent-macos-x64.tar.gz"
+  url "https://github.com/fnodotdev/fno/releases/download/v0.0.25/fno-agent-macos-x64.tar.gz"
   # Explicit version: the release tarball name carries no version, so pin it
   # for `brew info`/upgrade and the tap's own audit.
-  version "0.0.24"
-  sha256 "fc5a226094906023b6f4730222e14f3601015c07a3c0c92f8ef6c95eae3766a1"
+  version "0.0.25"
+  sha256 "02621253951c2e74c52fa3528fa8de6d7944a1a873c20d0134e2c2c31956051c"
   license "Apache-2.0"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/fnodotdev/fno/releases/download/v0.0.24/fno-agent-macos-arm64.tar.gz"
-      sha256 "44a30da3a6e75e2d9d8457810a3ade7053af057b943b3396170df4aff5a723d7"
+      url "https://github.com/fnodotdev/fno/releases/download/v0.0.25/fno-agent-macos-arm64.tar.gz"
+      sha256 "c04128e14e37e84cb0f0bbbd3ebbac35898ab44e53c5fe78d2129330408d533a"
     end
   end
 
